@@ -1,0 +1,15 @@
+{
+  "name": "digital-kyc-dropoff-site",
+  "version": "1.0.0",
+  "description": "Prototype site to address digital KYC drop-off with UI/UX and simple backend APIs.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
+

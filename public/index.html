@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital KYC | Drop-off Reduction</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Problem Statement</p>
+      <h1>Digital KYC: Reduce Drop-Off, Lift Conversion</h1>
+      <p class="lede">Focus on youth & new-to-bank customers. Target: fewer abandonments, faster TAT, clearer next steps, fewer re-submissions.</p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-label">95th %ile latency</p>
+          <p class="kpi-value">≤ 20s</p>
+          <p class="kpi-note">per stage target</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Conversion uplift</p>
+          <p class="kpi-value">+X%</p>
+          <p class="kpi-note">end-to-end</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">First-pass approval</p>
+          <p class="kpi-value">+Z pts</p>
+          <p class="kpi-note">reduce resubmits</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Max attempts</p>
+          <p class="kpi-value">3</p>
+          <p class="kpi-note">stay within policy</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <img src="flowchart.svg" alt="Solution flow diagram">
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Solution Approach</p>
+          <h2>Three-track plan</h2>
+          <p class="muted">Tackle UX friction, validation robustness, and speed in parallel with measurable guardrails.</p>
+        </div>
+      </div>
+      <div class="pill-grid">
+        <div class="pill">
+          <h3>1) UX Guardrails</h3>
+          <ul>
+            <li>Smart defaults for doc type; acceptable-doc chips.</li>
+            <li>Inline hints + sample images per document.</li>
+            <li>Retry clarity: remaining attempts, tailored fixes.</li>
+            <li>Soft-fail & resume before hard rejection.</li>
+          </ul>
+        </div>
+        <div class="pill">
+          <h3>2) Pre-check & Quality</h3>
+          <ul>
+            <li>Client-side checks: file type/size, glare/blur heuristic.</li>
+            <li>Doc-type vs content template check.</li>
+            <li>Duplicate early warning via lightweight hash.</li>
+            <li>Photo match reminder before capture.</li>
+          </ul>
+        </div>
+        <div class="pill">
+          <h3>3) Speed & Reliability</h3>
+          <ul>
+            <li>Fast path for KYC check with caching.</li>
+            <li>Async dedup + prioritized requests.</li>
+            <li>Timeout budgets & graceful retries.</li>
+            <li>Feature flags and staged rollout.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Flow</p>
+          <h2>Proposed KYC Journey</h2>
+          <p class="muted">Clear guidance, early validation, fast backend checks, and explicit attempt handling.</p>
+        </div>
+      </div>
+      <div class="flow-steps" id="flow-steps">
+        <!-- Filled by app.js -->
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Data Snapshot</p>
+          <h2>Stage-level risk & SLA</h2>
+          <p class="muted">Baseline from provided dataset; focus on failure % and time vs 20s target.</p>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Failure % by Stage</h3>
+            <span class="chip">Baseline</span>
+          </div>
+          <canvas id="failureChart" height="240"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Time (s) by Stage</h3>
+            <span class="chip chip--accent">Target ≤ 20s</span>
+          </div>
+          <canvas id="timeChart" height="240"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Validation Plan</p>
+          <h2>What we will measure</h2>
+          <p class="muted">Guardrails to ensure reliability and compliance.</p>
+        </div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric">
+          <h4>Conversion</h4>
+          <p>End-to-end and by stage; track uplift vs baseline.</p>
+        </div>
+        <div class="metric">
+          <h4>Attempts & Re-tries</h4>
+          <p>Distribution of attempts; drop-off before 3rd try.</p>
+        </div>
+        <div class="metric">
+          <h4>Latency</h4>
+          <p>95th %ile per step; alert if >20s for 5%+ traffic.</p>
+        </div>
+        <div class="metric">
+          <h4>Quality</h4>
+          <p>First-pass approval rate; top error taxonomy trend.</p>
+        </div>
+        <div class="metric">
+          <h4>Reliability</h4>
+          <p>Backend error rate, timeouts, and retry success.</p>
+        </div>
+        <div class="metric">
+          <h4>Compliance</h4>
+          <p>Mandatory PAN+Aadhaar checks; audit logs intact.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Feedback & Experiments</p>
+          <h2>Capture ideas from the field</h2>
+          <p class="muted">Submit hypotheses; backend stores them for triage.</p>
+        </div>
+      </div>
+      <form class="form" id="feedbackForm">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="area">Area</label>
+          <select id="area" name="area">
+            <option value="ux">UX</option>
+            <option value="quality">Quality/Checks</option>
+            <option value="speed">Speed/SLA</option>
+            <option value="compliance">Compliance</option>
+            <option value="general">General</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Idea / Hypothesis</label>
+          <textarea id="message" name="message" rows="3" placeholder="Describe the change, expected impact, and metric to watch"></textarea>
+        </div>
+        <button type="submit" class="btn">Submit</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Digital KYC Drop-off Reduction — Prototype site (frontend + backend).</p>
+    <p class="muted">Targets: abandonments ↓, TAT ≤ 20s, clearer guidance, fewer resubmissions.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
